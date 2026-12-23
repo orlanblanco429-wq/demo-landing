@@ -4,119 +4,229 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clínica Dental Sonrisa | Odontología en Caracas</title>
-  <meta name="description" content="Clínica dental en Caracas. Ortodoncia, implantes, limpieza y estética dental. Agenda tu cita por WhatsApp.">
+  <title>Clínica Dental Sonrisa | Odontología moderna en Caracas</title>
+  <meta name="description" content="Clínica dental en Caracas. Ortodoncia, implantes, estética dental y urgencias. Agenda tu cita por WhatsApp.">
   <meta property="og:title" content="Clínica Dental Sonrisa — Demo de OBDesign">
   <meta property="og:description" content="Web profesional en 48h. Haz clic para ver la demo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://demo-landing.orlandesing.workers.dev">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <style>
+    body { font-family: 'Inter', sans-serif; }
     .wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 50; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,0.4); transition: transform 0.2s; }
     .wa-float:hover { transform: scale(1.1); }
     .wa-float svg { width: 32px; height: 32px; fill: white; }
+    .card-lift { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); }
+    @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+    .pulse-dot { animation: pulseDot 1.6s ease-in-out infinite; }
   </style>
 </head>
-<body class="bg-white text-slate-800 font-sans">
+<body class="bg-white text-slate-800">
 
-  <header class="sticky top-0 bg-white/90 backdrop-blur border-b border-slate-100 z-50">
+  <header class="sticky top-0 bg-white/85 backdrop-blur border-b border-teal-100 z-50">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <div class="w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold">S</div>
-        <span class="font-bold text-lg">Clínica Dental Sonrisa</span>
+        <div class="w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold">🦷</div>
+        <div>
+          <p class="font-display font-bold text-teal-800 leading-none">Clínica Dental Sonrisa</p>
+          <p class="text-[10px] text-slate-500 font-mono tracking-widest">ODONTOLOGÍA · CARACAS</p>
+        </div>
       </div>
-      <a href="https://wa.me/584123211098?text=Hola,%20quiero%20agendar%20una%20cita"
-         class="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
-        Agendar cita
-      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#servicios" class="hover:text-teal-600 transition">Servicios</a>
+        <a href="#doctores" class="hover:text-teal-600 transition">Equipo</a>
+        <a href="#cita" class="hover:text-teal-600 transition">Agendar</a>
+      </div>
+      <a href="https://wa.me/584123211098?text=Hola,%20quiero%20agendar%20una%20cita" class="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-bold transition shadow-md shadow-teal-500/20">Agendar cita</a>
     </div>
   </header>
 
-  <section class="bg-gradient-to-b from-teal-50 to-white py-20 px-4 text-center">
-    <div class="max-w-3xl mx-auto">
-      <span class="inline-block bg-teal-100 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">+15 años cuidando sonrisas</span>
-      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-slate-900">Tu sonrisa merece el mejor cuidado</h1>
-      <p class="mt-5 text-slate-600 text-lg">Odontología moderna, sin dolor y con tecnología de punta en Caracas.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="https://wa.me/584123211098?text=Hola,%20quiero%20agendar%20una%20cita"
-           class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-xl font-semibold shadow-md transition">Agendar por WhatsApp</a>
-        <a href="#servicios" class="px-6 py-3 rounded-xl font-semibold border border-slate-300 hover:bg-slate-50 transition">Ver servicios</a>
+  <!-- HERO CENTRADO CON STATS -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-teal-50 via-white to-cyan-50 py-20 px-4">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-teal-200 rounded-full blur-3xl opacity-40"></div>
+    <div class="relative max-w-4xl mx-auto text-center" data-aos="fade-up">
+      <div class="inline-flex items-center gap-2 bg-teal-100 text-teal-800 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
+        <span class="w-2 h-2 bg-teal-500 rounded-full pulse-dot"></span>
+        +15 años cuidando sonrisas
       </div>
-      <div class="mt-10 flex justify-center gap-8 text-sm text-slate-500">
-        <div><p class="text-2xl font-bold text-teal-600">+15</p>años</div>
-        <div><p class="text-2xl font-bold text-teal-600">+500</p>pacientes</div>
-        <div><p class="text-2xl font-bold text-teal-600">100%</p>sin dolor</div>
+      <h1 class="font-display text-4xl md:text-6xl font-extrabold leading-tight text-slate-900">
+        Tu sonrisa merece <span class="text-teal-600">el mejor cuidado</span>
+      </h1>
+      <p class="mt-5 text-slate-600 text-lg max-w-2xl mx-auto">
+        Odontología moderna, sin dolor y con tecnología de punta en el corazón de Caracas. Agenda tu primera consulta hoy.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="https://wa.me/584123211098?text=Hola,%20quiero%20agendar%20una%20cita" class="bg-teal-500 hover:bg-teal-600 text-white px-7 py-3.5 rounded-xl font-bold shadow-lg shadow-teal-500/30 transition">Agendar por WhatsApp</a>
+        <a href="#servicios" class="px-7 py-3.5 rounded-xl font-semibold border border-slate-300 hover:bg-white transition">Ver servicios</a>
       </div>
-    </div>
-    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=80"
-         alt="Sonrisa" class="mt-10 mx-auto max-w-4xl w-full h-64 object-cover rounded-3xl shadow-2xl">
-  </section>
-
-  <section class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-3 gap-6">
-    <div class="p-6 rounded-2xl bg-slate-50">
-      <div class="text-3xl">🦷</div>
-      <h3 class="mt-3 font-bold text-lg">Tecnología moderna</h3>
-      <p class="text-sm text-slate-600 mt-1">Equipos digitales para diagnósticos precisos y tratamientos cómodos.</p>
-    </div>
-    <div class="p-6 rounded-2xl bg-slate-50">
-      <div class="text-3xl">💚</div>
-      <h3 class="mt-3 font-bold text-lg">Atención sin dolor</h3>
-      <p class="text-sm text-slate-600 mt-1">Protocolos suaves y anestesia de última generación para tu comodidad.</p>
-    </div>
-    <div class="p-6 rounded-2xl bg-slate-50">
-      <div class="text-3xl">⏱️</div>
-      <h3 class="mt-3 font-bold text-lg">Citas rápidas</h3>
-      <p class="text-sm text-slate-600 mt-1">Agenda por WhatsApp en menos de 1 minuto, sin esperas largas.</p>
+      <div class="mt-12 grid grid-cols-3 gap-6 max-w-2xl mx-auto">
+        <div class="glass bg-white/70 rounded-2xl p-4">
+          <p class="font-display text-3xl font-extrabold text-teal-600">+15</p>
+          <p class="text-xs text-slate-500 mt-1">años de experiencia</p>
+        </div>
+        <div class="glass bg-white/70 rounded-2xl p-4">
+          <p class="font-display text-3xl font-extrabold text-teal-600">+500</p>
+          <p class="text-xs text-slate-500 mt-1">pacientes felices</p>
+        </div>
+        <div class="glass bg-white/70 rounded-2xl p-4">
+          <p class="font-display text-3xl font-extrabold text-teal-600">0</p>
+          <p class="text-xs text-slate-500 mt-1">dolor garantizado</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="servicios" class="bg-slate-50 py-16">
+  <!-- IMAGEN GRANDE -->
+  <section class="max-w-6xl mx-auto px-4 -mt-6 relative z-10" data-aos="zoom-in">
+    <img src="https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Clínica dental" class="w-full h-64 md:h-96 object-cover rounded-3xl shadow-2xl">
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="max-w-6xl mx-auto px-4 py-20">
+    <div class="text-center" data-aos="fade-up">
+      <span class="text-teal-600 font-mono text-xs tracking-widest">// SERVICIOS</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Tratamientos para toda la familia</h2>
+      <p class="text-slate-600 mt-2">Tecnología de punta y trato humano en cada visita</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 card-lift" data-aos="fade-up">
+        <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center text-2xl">😁</div>
+        <h3 class="font-display font-bold text-lg mt-4">Ortodoncia</h3>
+        <p class="text-sm text-slate-600 mt-2">Brackets tradicionales y alineadores invisibles para una sonrisa perfecta.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 card-lift" data-aos="fade-up" data-aos-delay="50">
+        <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center text-2xl">🦷</div>
+        <h3 class="font-display font-bold text-lg mt-4">Implantes dentales</h3>
+        <p class="text-sm text-slate-600 mt-2">Implantes de titanio de última generación. Recupera tu sonrisa y función.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 card-lift" data-aos="fade-up" data-aos-delay="100">
+        <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center text-2xl">✨</div>
+        <h3 class="font-display font-bold text-lg mt-4">Estética dental</h3>
+        <p class="text-sm text-slate-600 mt-2">Blanqueamiento, carillas y diseño de sonrisa totalmente a medida.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 card-lift" data-aos="fade-up" data-aos-delay="150">
+        <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center text-2xl">🧼</div>
+        <h3 class="font-display font-bold text-lg mt-4">Limpieza profunda</h3>
+        <p class="text-sm text-slate-600 mt-2">Profilaxis y detartraje para encías y dientes sanos.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 card-lift" data-aos="fade-up" data-aos-delay="200">
+        <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center text-2xl">👶</div>
+        <h3 class="font-display font-bold text-lg mt-4">Odontopediatría</h3>
+        <p class="text-sm text-slate-600 mt-2">Atención especializada y cariñosa para los más pequeños.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 card-lift" data-aos="fade-up" data-aos-delay="250">
+        <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center text-2xl">🚑</div>
+        <h3 class="font-display font-bold text-lg mt-4">Urgencias</h3>
+        <p class="text-sm text-slate-600 mt-2">Atención inmediata para dolor o traumatismos dentales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="doctores" class="bg-slate-50 py-20">
     <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-3xl font-bold text-center">Nuestros servicios</h2>
-      <p class="text-center text-slate-600 mt-2">Tratamientos para toda la familia</p>
-      <div class="mt-10 grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-bold text-lg">Ortodoncia</h3><p class="text-sm text-slate-600 mt-2">Brackets y alineadores invisibles para una sonrisa perfecta.</p></div>
-        <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-bold text-lg">Implantes dentales</h3><p class="text-sm text-slate-600 mt-2">Recupera tu sonrisa y función masticatoria con implantes de titanio.</p></div>
-        <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-bold text-lg">Estética dental</h3><p class="text-sm text-slate-600 mt-2">Blanqueamiento, carillas y diseño de sonrisa a medida.</p></div>
-        <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-bold text-lg">Limpieza profunda</h3><p class="text-sm text-slate-600 mt-2">Profilaxis y detartraje para encías y dientes sanos.</p></div>
-        <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-bold text-lg">Odontopediatría</h3><p class="text-sm text-slate-600 mt-2">Atención especializada y cariñosa para los más pequeños.</p></div>
-        <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-bold text-lg">Urgencias</h3><p class="text-sm text-slate-600 mt-2">Atención inmediata para dolor o traumatismos dentales.</p></div>
+      <div class="text-center" data-aos="fade-up">
+        <span class="text-teal-600 font-mono text-xs tracking-widest">// NUESTRO EQUIPO</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Especialistas que te cuidan</h2>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-lift" data-aos="fade-up">
+          <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dra. Ana" class="w-full h-56 object-cover">
+          <div class="p-5">
+            <h3 class="font-display font-bold">Dra. Ana Rodríguez</h3>
+            <p class="text-sm text-teal-600">Ortodoncia</p>
+            <p class="text-xs text-slate-500 mt-2">15 años de experiencia. Especialista en alineadores invisibles.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-lift" data-aos="fade-up" data-aos-delay="50">
+          <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dr. Luis" class="w-full h-56 object-cover">
+          <div class="p-5">
+            <h3 class="font-display font-bold">Dr. Luis Mendoza</h3>
+            <p class="text-sm text-teal-600">Implantología</p>
+            <p class="text-xs text-slate-500 mt-2">Cirujano dental certificado. Más de 800 implantes colocados.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-lift" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dra. Carla" class="w-full h-56 object-cover">
+          <div class="p-5">
+            <h3 class="font-display font-bold">Dra. Carla Pérez</h3>
+            <p class="text-sm text-teal-600">Odontopediatría</p>
+            <p class="text-xs text-slate-500 mt-2">Especialista en niños. Hace que cada visita sea divertida.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="max-w-3xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-center">Agenda tu cita</h2>
-    <p class="text-center text-slate-600 mt-2">Te contactamos por WhatsApp en minutos</p>
-    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-slate-50 p-6 rounded-2xl">
+  <!-- TESTIMONIO -->
+  <section class="bg-teal-950 text-white py-16 px-4">
+    <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+      <p class="text-5xl">"</p>
+      <p class="text-xl md:text-2xl font-display font-medium mt-2">
+        Tenía pánico al dentista y aquí me trataron increíble. El blanqueamiento me cambió la sonrisa y la confianza. 100% recomendados.
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold">R</div>
+        <div class="text-left">
+          <p class="font-bold text-sm">Rosa M.</p>
+          <p class="text-teal-300 text-xs">Paciente desde 2023</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITA / FORMULARIO -->
+  <section id="cita" class="max-w-3xl mx-auto px-4 py-20">
+    <div class="text-center" data-aos="fade-up">
+      <span class="text-teal-600 font-mono text-xs tracking-widest">// AGENDA</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Agenda tu cita</h2>
+      <p class="text-slate-600 mt-2">Te contactamos por WhatsApp en minutos</p>
+    </div>
+    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-teal-50 p-6 rounded-2xl border border-teal-100" data-aos="fade-up">
       <input type="hidden" name="_subject" value="Lead desde DEMO Dental">
-      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
-      <input type="tel" name="telefono" placeholder="Tu teléfono / WhatsApp" required class="w-full p-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
-      <select name="servicio" class="w-full p-3 rounded-lg border border-slate-200">
+      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg border border-teal-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
+      <input type="tel" name="telefono" placeholder="Tu teléfono / WhatsApp" required class="w-full p-3 rounded-lg border border-teal-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
+      <select name="servicio" class="w-full p-3 rounded-lg border border-teal-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
         <option>Consulta general</option><option>Ortodoncia</option><option>Implantes</option><option>Estética dental</option><option>Urgencia</option>
       </select>
-      <textarea name="mensaje" rows="3" placeholder="Cuéntanos brevemente qué necesitas" class="w-full p-3 rounded-lg border border-slate-200"></textarea>
-      <button type="submit" class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-xl font-semibold transition">Enviar solicitud</button>
+      <textarea name="mensaje" rows="3" placeholder="Cuéntanos brevemente qué necesitas" class="w-full p-3 rounded-lg border border-teal-200 focus:outline-none focus:ring-2 focus:ring-teal-400"></textarea>
+      <button type="submit" class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-xl font-bold transition">Enviar solicitud</button>
     </form>
     <p class="text-center text-xs text-slate-400 mt-3">* Demo gratuita creada para mostrar el potencial de tu negocio online.</p>
   </section>
 
-  <footer class="bg-slate-900 text-slate-300 py-8">
-    <div class="max-w-6xl mx-auto px-4 text-center text-sm">
-      <p class="flex items-center justify-center gap-2 flex-wrap">
-        <svg width="65" height="22" viewBox="0 0 160 60" xmlns="http://www.w3.org/2000/svg"><text x="0" y="40" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="30" fill="#84cc16">&lt;OB/&gt;</text></svg>
-        <span>Design · Demo creada por <strong>OBDesign</strong></span>
-      </p>
-      <p class="mt-1">¿Quieres una web así para tu negocio? <a href="https://wa.me/584123211098" class="text-teal-400 underline">Escríbeme</a></p>
-    </div>
+  <footer class="bg-teal-900 text-teal-100 py-8 text-center text-sm">
+    <p class="flex items-center justify-center gap-2 flex-wrap">
+      <svg width="65" height="22" viewBox="0 0 160 60" xmlns="http://www.w3.org/2000/svg"><text x="0" y="40" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="30" fill="#84cc16">&lt;OB/&gt;</text></svg>
+      <span>Design · Demo creada por <strong>OBDesign</strong></span>
+    </p>
+    <p class="mt-1">¿Quieres una web así para tu clínica? <a href="https://wa.me/584123211098" class="text-teal-300 underline">Escríbeme</a></p>
   </footer>
 
   <a href="https://wa.me/584123211098?text=Hola%20OBDesign,%20quiero%20una%20web%20como%20esta" target="_blank" class="wa-float" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.297.348-.495.116-.198.058-.372-.03-.521-.086-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 700, once: true, offset: 80 });</script>
 </body>
 </html>
